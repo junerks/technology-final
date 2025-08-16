@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://tppt5s0bh2ho"]
+
+[node name="SpaceInvaders" type="Node2D"]
+
+[node name="Node2D" type="CharacterBody2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D"]

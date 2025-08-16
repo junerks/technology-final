@@ -1,0 +1,162 @@
+[gd_scene load_steps=16 format=3 uid="uid://hrvlhsms2u0h"]
+
+[ext_resource type="Script" uid="uid://b4wegqb8qrs0p" path="res://src/pong/Game.cs" id="1_ik6sa"]
+[ext_resource type="Script" uid="uid://bo1oss4ug3m2p" path="res://src/pong/Net.cs" id="1_nth8n"]
+[ext_resource type="FontFile" uid="uid://ut4mscd1on1k" path="res://res/fonts/PublicPixel-rv0pA.ttf" id="2_60vo6"]
+[ext_resource type="Script" uid="uid://vok2jnre2flg" path="res://src/pong/Player.cs" id="2_5420t"]
+[ext_resource type="Script" uid="uid://ci61h6pr1aqiq" path="res://src/pong/Ball.cs" id="4_ploue"]
+[ext_resource type="Texture2D" uid="uid://s00ixs7e7jl1" path="res://res/arcade.png" id="6_7aeas"]
+
+[sub_resource type="Gradient" id="Gradient_ploue"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_5420t"]
+gradient = SubResource("Gradient_ploue")
+width = 1280
+height = 720
+
+[sub_resource type="LabelSettings" id="LabelSettings_ploue"]
+font = ExtResource("2_60vo6")
+font_size = 50
+
+[sub_resource type="Gradient" id="Gradient_5420t"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ik6sa"]
+gradient = SubResource("Gradient_5420t")
+width = 8
+height = 16
+
+[sub_resource type="Gradient" id="Gradient_ftxu3"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_nth8n"]
+gradient = SubResource("Gradient_ftxu3")
+width = 12
+height = 50
+
+[sub_resource type="Gradient" id="Gradient_ik6sa"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ploue"]
+gradient = SubResource("Gradient_ik6sa")
+width = 8
+height = 8
+
+[node name="Pong" type="Node2D" node_paths=PackedStringArray("player1", "player2", "ball", "leftBoundary", "rightBoundary", "player1Score", "player2Score")]
+script = ExtResource("1_ik6sa")
+mainScenePath = "res://scenes/game.tscn"
+player1 = NodePath("Player1")
+player2 = NodePath("Player2")
+ball = NodePath("Ball")
+leftBoundary = NodePath("Boundaries/LeftBoundary")
+rightBoundary = NodePath("Boundaries/RightBoundary")
+player1Score = NodePath("UI/Player1")
+player2Score = NodePath("UI/Player2")
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(640, 360)
+texture = SubResource("GradientTexture2D_5420t")
+
+[node name="UI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1280.0
+offset_bottom = 720.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Player1" type="Label" parent="UI"]
+layout_mode = 0
+offset_left = 400.0
+offset_top = 50.0
+offset_right = 470.0
+offset_bottom = 215.0
+text = "0"
+label_settings = SubResource("LabelSettings_ploue")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Player2" type="Label" parent="UI"]
+layout_mode = 0
+offset_left = 880.0
+offset_top = 50.0
+offset_right = 950.0
+offset_bottom = 215.0
+text = "0"
+label_settings = SubResource("LabelSettings_ploue")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Net" type="Node2D" parent="."]
+position = Vector2(640, 8)
+script = ExtResource("1_nth8n")
+texture = SubResource("GradientTexture2D_ik6sa")
+amount = 23
+offset = 32
+
+[node name="Boundaries" type="Node2D" parent="."]
+
+[node name="TopBoundary" type="Node2D" parent="Boundaries"]
+position = Vector2(0, 44.675)
+
+[node name="BottomBoundary" type="Node2D" parent="Boundaries"]
+position = Vector2(0, 495.9)
+
+[node name="LeftBoundary" type="Node2D" parent="Boundaries"]
+position = Vector2(278.675, 0)
+
+[node name="RightBoundary" type="Node2D" parent="Boundaries"]
+position = Vector2(995, 0)
+
+[node name="Player1" type="Node2D" parent="." node_paths=PackedStringArray("topBoundary", "bottomBoundary")]
+position = Vector2(352, 284)
+script = ExtResource("2_5420t")
+ySize = 50.0
+topBoundary = NodePath("../Boundaries/TopBoundary")
+bottomBoundary = NodePath("../Boundaries/BottomBoundary")
+moveSpeed = 400.0
+upInput = "pong_player1_move_up"
+downInput = "pong_player1_move_down"
+
+[node name="Sprite2D" type="Sprite2D" parent="Player1"]
+texture = SubResource("GradientTexture2D_nth8n")
+
+[node name="Player2" type="Node2D" parent="." node_paths=PackedStringArray("topBoundary", "bottomBoundary")]
+position = Vector2(932, 284)
+script = ExtResource("2_5420t")
+ySize = 50.0
+topBoundary = NodePath("../Boundaries/TopBoundary")
+bottomBoundary = NodePath("../Boundaries/BottomBoundary")
+moveSpeed = 400.0
+upInput = "pong_player2_move_up"
+downInput = "pong_player2_move_down"
+
+[node name="Sprite2D" type="Sprite2D" parent="Player2"]
+texture = SubResource("GradientTexture2D_nth8n")
+
+[node name="Ball" type="Node2D" parent="." node_paths=PackedStringArray("topBoundary", "bottomBoundary", "rightBoundary", "leftBoundary", "player1", "player2")]
+position = Vector2(642, 284)
+script = ExtResource("4_ploue")
+size = 8.0
+topBoundary = NodePath("../Boundaries/TopBoundary")
+bottomBoundary = NodePath("../Boundaries/BottomBoundary")
+rightBoundary = NodePath("../Boundaries/LeftBoundary")
+leftBoundary = NodePath("../Boundaries/RightBoundary")
+player1 = NodePath("../Player1")
+player2 = NodePath("../Player2")
+moveSpeed = 200.0
+
+[node name="Sprite2D" type="Sprite2D" parent="Ball"]
+texture = SubResource("GradientTexture2D_ploue")
+
+[node name="ArcadeScreen" type="Sprite2D" parent="."]
+position = Vector2(640, 398)
+scale = Vector2(0.623, 0.623)
+texture = ExtResource("6_7aeas")

@@ -1,0 +1,130 @@
+[gd_scene load_steps=8 format=3 uid="uid://dhw4ped2pp47b"]
+
+[ext_resource type="FontFile" uid="uid://ut4mscd1on1k" path="res://res/fonts/PublicPixel-rv0pA.ttf" id="1_uwrxv"]
+[ext_resource type="Script" uid="uid://brxsmgg2sl1bm" path="res://src/Game.cs" id="1_yqjtg"]
+
+[sub_resource type="Gradient" id="Gradient_nth8n"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_8cj0n"]
+gradient = SubResource("Gradient_nth8n")
+width = 1280
+height = 720
+
+[sub_resource type="LabelSettings" id="LabelSettings_8cj0n"]
+font = ExtResource("1_uwrxv")
+font_size = 30
+
+[sub_resource type="LabelSettings" id="LabelSettings_uwrxv"]
+font = ExtResource("1_uwrxv")
+font_size = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_yqjtg"]
+font = ExtResource("1_uwrxv")
+
+[node name="Game" type="Node2D" node_paths=PackedStringArray("buttons")]
+script = ExtResource("1_yqjtg")
+buttons = [NodePath("UI/GridContainer/PongBtn"), NodePath("UI/GridContainer/FlappyTruckBtn")]
+scenePaths = PackedStringArray("res://scenes/pong.tscn", "res://scenes/flappy_truck.tscn")
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(640, 360)
+texture = SubResource("GradientTexture2D_8cj0n")
+
+[node name="UI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1280.0
+offset_bottom = 720.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="UI"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -195.0
+offset_right = 195.0
+offset_bottom = 150.0
+grow_horizontal = 2
+text = "RETRO MACHINE"
+label_settings = SubResource("LabelSettings_8cj0n")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SelectGame" type="Label" parent="UI"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -110.0
+offset_top = 150.0
+offset_right = 110.0
+offset_bottom = 173.0
+grow_horizontal = 2
+text = "SELECT GAME"
+label_settings = SubResource("LabelSettings_uwrxv")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GridContainer" type="GridContainer" parent="UI"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -210.0
+offset_top = -32.0
+offset_right = 210.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/h_separation = 20
+columns = 2
+
+[node name="PongBtn" type="Button" parent="UI/GridContainer"]
+custom_minimum_size = Vector2(200, 64)
+layout_mode = 2
+icon_alignment = 1
+
+[node name="Label" type="Label" parent="UI/GridContainer/PongBtn"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -11.5
+offset_right = 32.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "PONG"
+label_settings = SubResource("LabelSettings_yqjtg")
+
+[node name="FlappyTruckBtn" type="Button" parent="UI/GridContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+icon_alignment = 1
+
+[node name="Label" type="Label" parent="UI/GridContainer/FlappyTruckBtn"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -96.0
+offset_top = -11.5
+offset_right = 96.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "FLAPPY TRUCK"
+label_settings = SubResource("LabelSettings_yqjtg")
